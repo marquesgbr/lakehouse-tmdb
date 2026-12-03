@@ -1,0 +1,24 @@
+# Bundle do projeto lakehouse-tmdb — atividade Lakehouse no Databricks (TMDB)
+# Liga de Engenharia de Dados do CIn-UFPE. Guia completo: SETUP.md (raiz do repo).
+#
+# Volume com os 3 CSVs brutos (já criado neste workspace):
+#   /Volumes/workspace/bronze/dados_brutos  — ver SETUP.md, seção 6.2
+
+bundle:
+  name: lakehouse-tmdb
+
+include:
+  - resources/*.yml
+
+variables:
+  catalogo:
+    description: Catálogo Unity Catalog do projeto (workspace = catálogo gerenciado deste workspace)
+    default: workspace
+  volume_csv:
+    description: Caminho do volume com os 3 CSVs brutos do TMDB (/Volumes/<catalogo>/<schema>/<volume>)
+    default: /Volumes/workspace/bronze/dados_brutos
+
+targets:
+  dev:
+    default: true
+    mode: development
